@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/industry-43884138-4573-43f7-bd0b-dbee0a7b4d0b/styles.css">
+<script src="_ds/industry-43884138-4573-43f7-bd0b-dbee0a7b4d0b/_ds_bundle.js"></script>
+<style>
+  body { margin:0; }
+  ::-webkit-scrollbar { width:0; height:0; }
+  .stage {
+    background-color: var(--color-neutral-200);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='%235980a6' stroke-opacity='0.5' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M56 45 48 58.9 32 58.9 24 45 32 31.1 48 31.1Z'/%3E%3Ccircle cx='40' cy='45' r='7'/%3E%3Ccircle cx='168' cy='42' r='16' stroke-dasharray='5 5'/%3E%3Ccircle cx='168' cy='42' r='6'/%3E%3Cpath d='M104 118h32M120 102v32'/%3E%3Ccircle cx='120' cy='118' r='5'/%3E%3Ccircle cx='58' cy='168' r='18'/%3E%3Cpath d='M58 168 68 158M45 168h4M67 168h4M58 152v4'/%3E%3Crect x='176' y='152' width='30' height='30'/%3E%3Ccircle cx='191' cy='167' r='8'/%3E%3Cpath d='M6 96h26M6 96l6-5M6 96l6 5M214 96h20'/%3E%3Cpath d='M96 24h34M113 18v12' stroke-dasharray='3 4'/%3E%3Cpath d='M12 210h44M12 224h28'/%3E%3Cpath d='M132 200l16 16M148 200l-16 16'/%3E%3C/svg%3E"),
+      linear-gradient(var(--color-divider) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-divider) 1px, transparent 1px);
+    background-size: 240px 240px, 32px 32px, 32px 32px;
+  }
+</style>
+</helmet>
+<div class="stage" style="min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:var(--font-body); padding:36px">
+  <div class="blueprint" style="width:390px; height:844px; background:var(--color-bg); border:1px solid var(--color-text); overflow:hidden; display:flex; flex-direction:column; position:relative">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 18px; font-size:11px; font-weight:600; letter-spacing:.08em; color:var(--color-neutral-700); border-bottom:1px solid var(--color-divider); flex:none; font-family:var(--font-heading)">
+      <span>09:41</span>
+      <span>MSN · CAMPO</span>
+      <span>100%</span>
+    </div>
+
+    <!-- HEADER -->
+    <sc-if value="{{ showHeader }}">
+      <div style="display:flex; align-items:stretch; border-bottom:1px solid var(--color-divider); flex:none">
+        <sc-if value="{{ canBack }}">
+          <button onClick="{{ back }}" style="width:44px; border:none; border-right:1px solid var(--color-divider); background:transparent; color:var(--color-text); font-size:18px; cursor:pointer; flex:none; font-family:var(--font-heading)" style-hover="background:var(--color-accent-100)">←</button>
+        </sc-if>
+        <div style="flex:1; min-width:0; padding:9px 16px">
+          <div style="font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--color-accent-700); font-weight:600">{{ headerKicker }}</div>
+          <div style="font-family:var(--font-heading); font-size:23px; line-height:1.1; text-transform:uppercase; letter-spacing:-.01em; color:var(--color-text)">{{ headerTitle }}</div>
+        </div>
+        <div style="width:56px; border-left:1px solid var(--color-divider); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:12px; color:var(--color-neutral-600); flex:none">{{ folio }}</div>
+      </div>
+      <div style="height:3px; background:var(--color-neutral-300); flex:none">
+        <div style="height:100%; background:var(--color-accent); width:{{ progreso }}"></div>
+      </div>
+    </sc-if>
+
+    <div style="flex:1; overflow-y:auto; padding:18px 18px 22px">
+
+      <!-- REGISTRO -->
+      <sc-if value="{{ esRegistro }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <div style="font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--color-accent-700); font-weight:600">Alta de técnico · 01</div>
+          <h1 style="font-family:var(--font-heading); font-size:40px; line-height:.95; text-transform:uppercase; margin:6px 0 8px; color:var(--color-text)">Registro<br>de taller</h1>
+          <p style="margin:0 0 20px; font-size:14px; line-height:1.5; color:var(--color-neutral-700); max-width:290px">Estos datos van impresos en el membrete de cada nota que mandes al cliente.</p>
+
+          <div style="display:flex; flex-direction:column; gap:12px">
+            <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Técnico
+              <input class="input" data-k="nombre" value="{{ tech.nombre }}" onChange="{{ onTech }}" placeholder="Nombre y apellido">
+            </label>
+            <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Negocio
+              <input class="input" data-k="empresa" value="{{ tech.empresa }}" onChange="{{ onTech }}" placeholder="Nombre del negocio">
+            </label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+              <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">WhatsApp
+                <input class="input" data-k="tel" value="{{ tech.tel }}" onChange="{{ onTech }}" inputMode="tel">
+              </label>
+              <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Correo
+                <input class="input" data-k="correo" value="{{ tech.correo }}" onChange="{{ onTech }}" inputMode="email">
+              </label>
+            </div>
+
+            <div class="blueprint" style="display:flex; align-items:center; gap:14px; padding:14px; margin-top:8px">
+              <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+              <div style="width:52px; height:52px; border:1px solid var(--color-accent); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:18px; color:var(--color-accent-800); flex:none">MN</div>
+              <div style="flex:1; min-width:0">
+                <div style="font-family:var(--font-heading); font-size:15px; text-transform:uppercase; color:var(--color-text)">{{ logoTexto }}</div>
+                <div style="font-size:12px; color:var(--color-neutral-600)">Membrete de la nota · PNG o JPG</div>
+              </div>
+              <button onClick="{{ subirLogo }}" class="btn btn-secondary" style="flex:none">Subir</button>
+            </div>
+
+            <div style="display:flex; gap:9px; align-items:flex-start; font-size:12.5px; line-height:1.45; color:var(--color-neutral-700); border-left:2px solid var(--color-accent); padding:2px 0 2px 10px">
+              <span>Se vincula <strong>{{ tech.tel }}</strong> a WhatsApp para el envío de notas en PDF.</span>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- INICIO -->
+      <sc-if value="{{ esInicio }}">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:14px">
+            <div>
+              <div style="font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--color-accent-700); font-weight:600">{{ tech.empresa }}</div>
+              <div style="font-family:var(--font-heading); font-size:30px; line-height:1; text-transform:uppercase">Órdenes</div>
+            </div>
+            <div style="text-align:right; font-family:var(--font-heading); font-size:12px; color:var(--color-neutral-600); text-transform:uppercase">{{ totalMes }}</div>
+          </div>
+
+          <button onClick="{{ nuevaNota }}" class="blueprint" style="width:100%; text-align:left; cursor:pointer; background:var(--color-accent); border-color:var(--color-accent); color:var(--color-bg); padding:20px; font-family:var(--font-body)" style-hover="background:var(--color-accent-600)">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div style="font-family:var(--font-heading); font-size:28px; line-height:1; text-transform:uppercase">Nueva nota<br>de servicio</div>
+            <div style="font-size:12px; letter-spacing:.1em; text-transform:uppercase; margin-top:10px; opacity:.85">Mantenimiento / Instalación</div>
+          </button>
+
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin:24px 0 8px; border-bottom:1px solid var(--color-text); padding-bottom:5px">
+            <div style="font-family:var(--font-heading); font-size:16px; text-transform:uppercase; letter-spacing:.06em">Notas recientes</div>
+            <div style="font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--color-neutral-600)">Estado</div>
+          </div>
+
+          <sc-for list="{{ historial }}" as="n" hint-placeholder-count="3">
+            <div style="display:flex; gap:12px; align-items:center; padding:11px 0; border-bottom:1px solid var(--color-divider)">
+              <div style="font-family:var(--font-heading); font-size:12px; color:var(--color-accent-700); width:58px; flex:none">{{ n.folio }}</div>
+              <div style="flex:1; min-width:0">
+                <div style="font-weight:600; font-size:14.5px; color:var(--color-text)">{{ n.cliente }}</div>
+                <div style="font-size:12px; color:var(--color-neutral-600)">{{ n.detalle }}</div>
+              </div>
+              <span class="tag tag-accent" style="flex:none">{{ n.estado }}</span>
+            </div>
+          </sc-for>
+
+          <div style="font-family:var(--font-heading); font-size:16px; text-transform:uppercase; letter-spacing:.06em; margin:22px 0 10px">Clientes frecuentes</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px">
+            <sc-for list="{{ frecuentes }}" as="c" hint-placeholder-count="3">
+              <button data-i="{{ c.i }}" onClick="{{ usarCliente }}" class="btn btn-secondary" style="font-size:13px">{{ c.nombre }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- CLIENTE -->
+      <sc-if value="{{ esCliente }}">
+        <div style="display:flex; flex-direction:column; gap:12px">
+          <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Cliente
+            <input class="input" data-k="nombre" value="{{ cliente.nombre }}" onChange="{{ onCliente }}" placeholder="Nombre completo">
+          </label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+            <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Teléfono
+              <input class="input" data-k="tel" value="{{ cliente.tel }}" onChange="{{ onCliente }}" inputMode="tel" placeholder="10 dígitos">
+            </label>
+            <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Correo
+              <input class="input" data-k="correo" value="{{ cliente.correo }}" onChange="{{ onCliente }}" inputMode="email" placeholder="correo@dominio">
+            </label>
+          </div>
+          <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Domicilio del servicio
+            <input class="input" data-k="dir" value="{{ cliente.dir }}" onChange="{{ onCliente }}" placeholder="Calle, número, colonia">
+          </label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+            <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Fecha
+              <input class="input" type="date" data-k="fecha" value="{{ cliente.fecha }}" onChange="{{ onCliente }}">
+            </label>
+            <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Hora de inicio
+              <input class="input" type="time" data-k="hora" value="{{ cliente.hora }}" onChange="{{ onCliente }}">
+            </label>
+          </div>
+          <div style="font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700); margin-top:8px">Autocompletar</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px">
+            <sc-for list="{{ frecuentes }}" as="c" hint-placeholder-count="3">
+              <button data-i="{{ c.i }}" onClick="{{ usarCliente }}" class="btn btn-secondary" style="font-size:13px">{{ c.nombre }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- TIPO -->
+      <sc-if value="{{ esTipo }}">
+        <div style="display:flex; flex-direction:column; gap:20px">
+          <button data-t="mantenimiento" onClick="{{ elegirTipo }}" class="blueprint" style="text-align:left; cursor:pointer; background:transparent; padding:20px; font-family:var(--font-body)" style-hover="background:var(--color-accent-100); border-color:var(--color-accent)">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div style="font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--color-accent-700); font-weight:600">Tipo A</div>
+            <div style="font-family:var(--font-heading); font-size:28px; line-height:1; text-transform:uppercase; margin:4px 0 8px">Mantenimiento</div>
+            <div style="font-size:13px; color:var(--color-neutral-700); line-height:1.45">5 tareas · tuberías, fugas, presión de gas, condensador y evaporador</div>
+          </button>
+          <button data-t="instalacion" onClick="{{ elegirTipo }}" class="blueprint" style="text-align:left; cursor:pointer; background:transparent; padding:20px; font-family:var(--font-body)" style-hover="background:var(--color-accent-100); border-color:var(--color-accent)">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div style="font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--color-accent-700); font-weight:600">Tipo B</div>
+            <div style="font-family:var(--font-heading); font-size:28px; line-height:1; text-transform:uppercase; margin:4px 0 8px">Instalación</div>
+            <div style="font-size:13px; color:var(--color-neutral-700); line-height:1.45">6 tareas · montaje, tubería, eléctrico, vacío, drenaje y arranque</div>
+          </button>
+        </div>
+      </sc-if>
+
+      <!-- CHECKLIST -->
+      <sc-if value="{{ esChecklist }}">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; border:1px solid var(--color-text); padding:8px 8px 8px 12px; margin-bottom:14px">
+            <div style="font-family:var(--font-heading); font-size:13px; letter-spacing:.06em; text-transform:uppercase">{{ avanceTexto }}</div>
+            <button onClick="{{ palomearTodo }}" class="btn btn-secondary" style="font-size:12px">Palomear todo</button>
+          </div>
+
+          <sc-for list="{{ tareas }}" as="t" hint-placeholder-count="5">
+            <div style="border-bottom:1px solid var(--color-divider); padding:14px 0">
+              <div style="display:flex; gap:11px; align-items:flex-start">
+                <button data-id="{{ t.id }}" onClick="{{ toggleTarea }}" style="width:28px; height:28px; border:1px solid var(--color-accent); background:{{ t.chkBg }}; color:{{ t.chkFg }}; font-size:14px; font-weight:700; cursor:pointer; flex:none; line-height:1; border-radius:0">✓</button>
+                <div style="flex:1; min-width:0">
+                  <div style="display:flex; gap:8px; align-items:baseline">
+                    <span style="font-family:var(--font-heading); font-size:12px; color:var(--color-accent-700)">{{ t.num }}</span>
+                    <span style="font-family:var(--font-heading); font-size:18px; line-height:1.15; text-transform:uppercase; color:var(--color-text)">{{ t.nombre }}</span>
+                  </div>
+                  <div style="font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--color-neutral-600); margin-top:2px">{{ t.fotosTexto }}</div>
+                </div>
+              </div>
+
+              <sc-for list="{{ t.groups }}" as="g" hint-placeholder-count="1">
+                <div style="margin-top:11px; padding-left:39px">
+                  <div style="font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-600); margin-bottom:6px">{{ g.label }}</div>
+                  <div style="display:flex; gap:7px; flex-wrap:wrap">
+                    <sc-for list="{{ g.slots }}" as="s" hint-placeholder-count="1">
+                      <button data-key="{{ s.key }}" onClick="{{ tomarFoto }}" style="width:66px; height:66px; border:1px solid {{ s.borde }}; background:{{ s.fondo }}; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:0; border-radius:0; font-family:var(--font-body)">
+                        <span style="font-size:16px; line-height:1; color:{{ s.tinta }}">{{ s.icono }}</span>
+                        <span style="font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; color:{{ s.tinta }}">{{ s.pie }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+
+          <div style="margin-top:16px">
+            <div style="font-family:var(--font-heading); font-size:16px; text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px">Cierre del servicio</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+              <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Fecha fin
+                <input class="input" type="date" data-k="fechaFin" value="{{ cierre.fechaFin }}" onChange="{{ onCierre }}">
+              </label>
+              <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Hora fin
+                <input class="input" type="time" data-k="horaFin" value="{{ cierre.horaFin }}" onChange="{{ onCierre }}">
+              </label>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- EXTRAS -->
+      <sc-if value="{{ esExtras }}">
+        <div style="display:flex; flex-direction:column; gap:20px">
+          <div>
+            <div style="font-family:var(--font-heading); font-size:16px; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--color-text); padding-bottom:5px; margin-bottom:4px">Material usado</div>
+            <sc-for list="{{ materiales }}" as="m" hint-placeholder-count="2">
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--color-divider)">
+                <span style="font-size:14px">{{ m.nombre }}</span>
+                <span style="display:flex; align-items:center; gap:12px">
+                  <span style="font-family:var(--font-heading); font-size:15px">{{ m.precioTexto }}</span>
+                  <button data-i="{{ m.i }}" onClick="{{ quitarMaterial }}" style="border:none; background:transparent; color:var(--color-accent-700); font-size:15px; cursor:pointer">✕</button>
+                </span>
+              </div>
+            </sc-for>
+            <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:11px">
+              <sc-for list="{{ catalogo }}" as="c" hint-placeholder-count="4">
+                <button data-i="{{ c.i }}" onClick="{{ agregarMaterial }}" class="btn btn-secondary" style="font-size:12px">+ {{ c.nombre }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-family:var(--font-heading); font-size:16px; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--color-text); padding-bottom:5px; margin-bottom:10px">Cobro</div>
+            <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Mano de obra
+              <input class="input" inputMode="numeric" data-k="mano" value="{{ cierre.mano }}" onChange="{{ onCierre }}">
+            </label>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; padding-top:10px; border-top:1px solid var(--color-text)">
+              <span style="font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:600">Total</span>
+              <span style="font-family:var(--font-heading); font-size:28px; color:var(--color-accent-800)">{{ totalTexto }}</span>
+            </div>
+          </div>
+
+          <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Observaciones y recomendaciones
+            <textarea class="input" rows="4" data-k="obs" value="{{ cierre.obs }}" onChange="{{ onCierre }}" style="resize:none" placeholder="Qué encontró, qué recomienda al cliente…"></textarea>
+          </label>
+
+          <div>
+            <div style="font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700); margin-bottom:7px">Próximo mantenimiento</div>
+            <div style="display:flex">
+              <sc-for list="{{ periodos }}" as="p" hint-placeholder-count="3">
+                <button data-v="{{ p.v }}" onClick="{{ elegirPeriodo }}" style="flex:1; cursor:pointer; padding:11px 6px; font-size:13px; font-family:var(--font-heading); letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--color-divider); margin-left:-1px; border-radius:0; background:{{ p.fondo }}; color:{{ p.color }}">{{ p.v }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--color-text); padding-bottom:5px; margin-bottom:10px">
+              <div style="font-family:var(--font-heading); font-size:16px; text-transform:uppercase; letter-spacing:.06em">Firma del cliente</div>
+              <button onClick="{{ limpiarFirma }}" style="border:none; background:transparent; color:var(--color-accent-700); font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:600; cursor:pointer">Borrar</button>
+            </div>
+            <div class="blueprint" style="padding:6px">
+              <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+              <canvas ref="{{ firmaRef }}" width="640" height="300" style="width:100%; height:140px; background:var(--color-neutral-100); touch-action:none; display:block"></canvas>
+            </div>
+            <div style="text-align:center; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--color-neutral-600); margin-top:7px">{{ firmaTexto }}</div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- NOTA -->
+      <sc-if value="{{ esNota }}">
+        <div class="blueprint" style="background:var(--color-neutral-100); padding:18px">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div style="display:flex; gap:12px; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--color-text)">
+            <div style="width:44px; height:44px; border:1px solid var(--color-accent); color:var(--color-accent-800); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:16px; flex:none">MN</div>
+            <div style="flex:1; min-width:0">
+              <div style="font-family:var(--font-heading); font-size:19px; line-height:1.05; text-transform:uppercase">{{ tech.empresa }}</div>
+              <div style="font-size:11.5px; color:var(--color-neutral-600)">{{ tech.nombre }} · {{ tech.tel }}</div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; margin:12px 0 2px">
+            <div style="font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-600)">Nota de servicio</div>
+            <div style="font-family:var(--font-heading); font-size:12px; color:var(--color-accent-800)">{{ folio }}</div>
+          </div>
+          <div style="font-family:var(--font-heading); font-size:24px; text-transform:uppercase; line-height:1.05; margin-bottom:12px">{{ tipoTexto }}</div>
+
+          <div style="display:grid; grid-template-columns:auto 1fr; gap:4px 14px; font-size:12.5px; color:var(--color-neutral-700); margin-bottom:16px">
+            <span style="font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:600">Cliente</span><span>{{ cliente.nombre }}</span>
+            <span style="font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:600">Tel</span><span>{{ cliente.tel }}</span>
+            <span style="font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:600">Domicilio</span><span>{{ cliente.dir }}</span>
+            <span style="font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:600">Inicio</span><span>{{ inicioTexto }}</span>
+            <span style="font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:600">Fin</span><span>{{ finTexto }}</span>
+          </div>
+
+          <div style="font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-600); border-bottom:1px solid var(--color-divider); padding-bottom:4px; margin-bottom:8px">Trabajo realizado</div>
+          <sc-for list="{{ tareas }}" as="t" hint-placeholder-count="5">
+            <div style="display:flex; gap:9px; align-items:baseline; padding:4px 0">
+              <span style="color:var(--color-accent-700); font-weight:700; font-size:13px">{{ t.marca }}</span>
+              <span style="flex:1; font-size:13px; line-height:1.3">{{ t.nombre }}</span>
+              <span style="font-family:var(--font-heading); font-size:11.5px; color:var(--color-neutral-600); white-space:nowrap">{{ t.contador }}</span>
+            </div>
+          </sc-for>
+
+          <div style="display:flex; gap:5px; flex-wrap:wrap; margin:14px 0 16px">
+            <sc-for list="{{ evidencias }}" as="e" hint-placeholder-count="6">
+              <div style="width:50px; height:50px; border:1px solid var(--color-accent-400); background:var(--color-accent-100); display:flex; align-items:center; justify-content:center; font-size:13px; color:var(--color-accent-800)">▦</div>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ hayMateriales }}">
+            <div style="font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-600); border-bottom:1px solid var(--color-divider); padding-bottom:4px; margin-bottom:6px">Material</div>
+            <sc-for list="{{ materiales }}" as="m" hint-placeholder-count="2">
+              <div style="display:flex; justify-content:space-between; font-size:13px; padding:2px 0">
+                <span>{{ m.nombre }}</span><span style="font-family:var(--font-heading)">{{ m.precioTexto }}</span>
+              </div>
+            </sc-for>
+          </sc-if>
+
+          <sc-if value="{{ mostrarCosto }}">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; padding-top:10px; border-top:1px solid var(--color-text)">
+              <span style="font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:600">Total</span>
+              <span style="font-family:var(--font-heading); font-size:28px; color:var(--color-accent-800)">{{ totalTexto }}</span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ hayObs }}">
+            <div style="border-left:2px solid var(--color-accent); padding:2px 0 2px 10px; margin-top:14px; font-size:12.5px; line-height:1.45; color:var(--color-neutral-800)">{{ cierre.obs }}</div>
+          </sc-if>
+
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:18px; gap:14px">
+            <div style="flex:1">
+              <div style="height:40px; border-bottom:1px solid var(--color-text); display:flex; align-items:flex-end; font-family:var(--font-heading); font-size:18px; color:var(--color-neutral-800)">{{ firmaNota }}</div>
+              <div style="font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--color-neutral-600); margin-top:4px">Firma de conformidad</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--color-neutral-600)">Próximo servicio</div>
+              <div style="font-family:var(--font-heading); font-size:16px; text-transform:uppercase">{{ cierre.periodo }}</div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ENVIO -->
+      <sc-if value="{{ esEnvio }}">
+        <div>
+          <div style="background:#0b1f18; padding:16px; min-height:320px; display:flex; flex-direction:column; justify-content:flex-end; gap:9px">
+            <div style="align-self:flex-end; max-width:86%; background:#d9fdd3; color:#0b1f18; padding:11px 13px; font-size:13.5px; line-height:1.45">{{ mensaje }}</div>
+            <div style="align-self:flex-end; max-width:86%; background:#d9fdd3; color:#0b1f18; padding:11px; display:flex; gap:11px; align-items:center">
+              <div style="width:40px; height:40px; border:1px solid #0b1f18; display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:11px; flex:none">PDF</div>
+              <div style="min-width:0">
+                <div style="font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">{{ archivo }}</div>
+                <div style="font-size:11.5px; opacity:.7">{{ pesoArchivo }}</div>
+              </div>
+            </div>
+            <sc-if value="{{ enviado }}">
+              <div style="align-self:flex-end; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#8fbfae">Entregado ✓✓</div>
+            </sc-if>
+          </div>
+
+          <div class="blueprint" style="display:flex; align-items:center; gap:12px; padding:13px; margin-top:18px">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div style="width:40px; height:40px; border:1px solid var(--color-accent); color:var(--color-accent-800); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:14px; flex:none">{{ clienteIni }}</div>
+            <div style="flex:1; min-width:0">
+              <div style="font-family:var(--font-heading); font-size:17px; text-transform:uppercase; line-height:1.1">{{ cliente.nombre }}</div>
+              <div style="font-size:12.5px; color:var(--color-neutral-600)">{{ cliente.tel }}</div>
+            </div>
+          </div>
+          <div style="font-size:12px; color:var(--color-neutral-600); margin-top:11px; line-height:1.45">El PDF lleva las {{ numFotos }} fotos de evidencia, el desglose de material y la firma del cliente.</div>
+        </div>
+      </sc-if>
+
+      <!-- PERFIL -->
+      <sc-if value="{{ esPerfil }}">
+        <div>
+          <div style="display:flex; gap:14px; align-items:center; margin-bottom:20px">
+            <div style="width:62px; height:62px; border:1px solid var(--color-accent); color:var(--color-accent-800); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:22px; flex:none">MN</div>
+            <div>
+              <div style="font-family:var(--font-heading); font-size:24px; line-height:1.05; text-transform:uppercase">{{ tech.empresa }}</div>
+              <div style="font-size:13px; color:var(--color-neutral-600)">{{ tech.nombre }}</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px">
+            <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">WhatsApp vinculado
+              <input class="input" data-k="tel" value="{{ tech.tel }}" onChange="{{ onTech }}">
+            </label>
+            <label style="display:flex; flex-direction:column; gap:4px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-700)">Correo
+              <input class="input" data-k="correo" value="{{ tech.correo }}" onChange="{{ onTech }}">
+            </label>
+            <div class="blueprint" style="display:flex; align-items:center; gap:14px; padding:13px; margin-top:6px">
+              <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+              <div style="width:48px; height:48px; border:1px solid var(--color-accent); color:var(--color-accent-800); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:17px; flex:none">MN</div>
+              <div style="flex:1"><div style="font-family:var(--font-heading); font-size:15px; text-transform:uppercase">{{ logoTexto }}</div><div style="font-size:12px; color:var(--color-neutral-600)">Membrete de la nota</div></div>
+              <button onClick="{{ subirLogo }}" class="btn btn-secondary">Cambiar</button>
+            </div>
+          </div>
+
+          <div style="margin-top:24px">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--color-text); padding-bottom:5px; margin-bottom:12px">
+              <div style="font-family:var(--font-heading); font-size:16px; text-transform:uppercase; letter-spacing:.06em">Resumen financiero</div>
+              <div style="display:flex">
+                <sc-for list="{{ rangos }}" as="r" hint-placeholder-count="2">
+                  <button data-v="{{ r.v }}" onClick="{{ elegirRango }}" style="cursor:pointer; padding:5px 12px; font-family:var(--font-heading); font-size:12px; letter-spacing:.1em; text-transform:uppercase; border:1px solid var(--color-divider); margin-left:-1px; border-radius:0; background:{{ r.fondo }}; color:{{ r.color }}">{{ r.etiqueta }}</button>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--color-neutral-600); margin-bottom:10px">{{ resumen.periodo }}</div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--color-divider); border:1px solid var(--color-divider); margin-bottom:14px">
+              <div style="background:var(--color-bg); padding:12px 14px">
+                <div style="font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--color-neutral-600)">Cobrado</div>
+                <div style="font-family:var(--font-heading); font-size:30px; line-height:1.05; color:var(--color-accent-800)">{{ resumen.ingresos }}</div>
+              </div>
+              <div style="background:var(--color-bg); padding:12px 14px">
+                <div style="font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--color-neutral-600)">Servicios</div>
+                <div style="font-family:var(--font-heading); font-size:30px; line-height:1.05">{{ resumen.servicios }}</div>
+              </div>
+              <div style="background:var(--color-bg); padding:12px 14px">
+                <div style="font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--color-neutral-600)">Ticket promedio</div>
+                <div style="font-family:var(--font-heading); font-size:22px; line-height:1.05">{{ resumen.promedio }}</div>
+              </div>
+              <div style="background:var(--color-bg); padding:12px 14px">
+                <div style="font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--color-neutral-600)">Material</div>
+                <div style="font-family:var(--font-heading); font-size:22px; line-height:1.05">{{ resumen.material }}</div>
+              </div>
+            </div>
+
+            <div style="font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--color-neutral-600); margin-bottom:8px">Por tipo de servicio</div>
+            <sc-for list="{{ resumen.tipos }}" as="t" hint-placeholder-count="2">
+              <div style="padding:8px 0; border-bottom:1px solid var(--color-divider)">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px">
+                  <span style="font-family:var(--font-heading); font-size:15px; text-transform:uppercase">{{ t.nombre }}</span>
+                  <span style="font-size:12.5px; color:var(--color-neutral-700)">{{ t.detalle }}</span>
+                </div>
+                <div style="height:8px; border:1px solid var(--color-divider)">
+                  <div style="height:100%; background:var(--color-accent); width:{{ t.barra }}"></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <!-- ACCION PRINCIPAL -->
+    <sc-if value="{{ hayAccion }}">
+      <div style="flex:none; padding:12px 18px 14px; border-top:1px solid var(--color-text); background:var(--color-bg)">
+        <button onClick="{{ avanzar }}" class="btn btn-primary btn-block" style="min-height:50px; font-size:17px; letter-spacing:.06em; text-transform:uppercase">{{ accionTexto }}</button>
+      </div>
+    </sc-if>
+
+    <!-- TAB BAR -->
+    <sc-if value="{{ hayTabs }}">
+      <div style="flex:none; display:flex; border-top:1px solid var(--color-text); background:var(--color-bg)">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+          <button data-s="{{ t.s }}" onClick="{{ irTab }}" style="flex:1; border:none; border-right:1px solid var(--color-divider); background:{{ t.fondo }}; cursor:pointer; padding:11px 0 16px; color:{{ t.color }}; font-family:var(--font-heading); font-size:12px; letter-spacing:.12em; text-transform:uppercase">{{ t.nombre }}</button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:470,&quot;height&quot;:920},&quot;mostrarCosto&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Nota&quot;}}">
+class Component extends DCLogic {
+  defs = {
+    mantenimiento: [
+      { id: 'tub', nombre: 'Limpieza de tuberías', groups: [{ k: 'reg', label: 'Foto de registro', n: 1 }] },
+      { id: 'fug', nombre: 'Chequeo de fugas', groups: [{ k: 'ev', label: 'Foto de evidencia', n: 1 }] },
+      { id: 'gas', nombre: 'Presión de gas', groups: [{ k: 'tes', label: 'Foto testigo (manómetro)', n: 1 }] },
+      { id: 'con', nombre: 'Limpieza de condensador', groups: [{ k: 'ant', label: 'Antes', n: 1 }, { k: 'des', label: 'Después', n: 1 }] },
+      { id: 'eva', nombre: 'Limpieza de evaporador', groups: [{ k: 'ant', label: 'Antes', n: 3 }, { k: 'des', label: 'Después', n: 3 }] }
+    ],
+    instalacion: [
+      { id: 'int', nombre: 'Montaje unidad interior', groups: [{ k: 'ev', label: 'Foto de montaje', n: 1 }] },
+      { id: 'ext', nombre: 'Base y unidad exterior', groups: [{ k: 'ev', label: 'Foto de montaje', n: 1 }] },
+      { id: 'tub', nombre: 'Tubería y aislamiento', groups: [{ k: 'ev', label: 'Recorrido', n: 2 }] },
+      { id: 'ele', nombre: 'Conexión eléctrica', groups: [{ k: 'ev', label: 'Foto testigo', n: 1 }] },
+      { id: 'vac', nombre: 'Vacío y carga de gas', groups: [{ k: 'ev', label: 'Manómetros', n: 1 }] },
+      { id: 'arr', nombre: 'Drenaje y arranque', groups: [{ k: 'ant', label: 'Drenaje', n: 1 }, { k: 'des', label: 'Temperatura', n: 1 }] }
+    ]
+  };
+  catalogo = [
+    { nombre: 'Gas R-410A (kg)', precio: 480 },
+    { nombre: 'Filtro de aire', precio: 260 },
+    { nombre: 'Capacitor 35µF', precio: 390 },
+    { nombre: 'Tubería 3/8" (m)', precio: 150 },
+    { nombre: 'Bomba de drenado', precio: 620 }
+  ];
+  clientes = [
+    { nombre: 'Rosa Elena Garza', tel: '81 1044 2277', correo: 'rosa.garza@gmail.com', dir: 'Villa de Aragón 118, Cumbres' },
+    { nombre: 'Farmacia San Judas', tel: '81 8329 5510', correo: 'admin@sanjudas.mx', dir: 'Ruiz Cortines 2204, San Nicolás' },
+    { nombre: 'Óscar Villarreal', tel: '81 2299 4471', correo: 'oscarv@outlook.com', dir: 'Paseo de los Leones 909' }
+  ];
+  flujo = ['cliente', 'tipo', 'checklist', 'extras', 'nota', 'envio'];
+
+  state = {
+    screen: 'registro',
+    tech: { nombre: 'Javier Treviño', empresa: 'Multiservicios del Norte', tel: '81 2244 9080', correo: 'contacto@msnorte.mx' },
+    logo: false,
+    cliente: { nombre: '', tel: '', correo: '', dir: '', fecha: '2026-07-28', hora: '10:30' },
+    tipo: null,
+    fotos: {},
+    hechas: {},
+    cierre: { fechaFin: '2026-07-28', horaFin: '', mano: '850', obs: '', periodo: '6 meses' },
+    mats: [0],
+    firma: false,
+    enviado: false,
+    rango: 'mes'
+  };
+
+  finanzas = {
+    mes: { periodo: 'Julio 2026', ingresos: 28450, servicios: 14, material: 6120, mant: { n: 9, monto: 14300 }, inst: { n: 5, monto: 14150 } },
+    anio: { periodo: 'Enero – julio 2026', ingresos: 286900, servicios: 132, material: 61480, mant: { n: 91, monto: 148700 }, inst: { n: 41, monto: 138200 } }
+  };
+
+  ahora() { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  set(k, v) { this.setState({ [k]: v }); }
+  campo = (k) => (e) => { const o = { ...this.state[k], [e.target.dataset.k]: e.target.value }; this.setState({ [k]: o }); };
+
+  firmaRef = (el) => {
+    if (!el || el.__on) return;
+    el.__on = true;
+    this.canvas = el;
+    const ctx = el.getContext('2d');
+    ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1d1f20';
+    let dibujando = false;
+    const pos = (e) => { const r = el.getBoundingClientRect(); return [(e.clientX - r.left) * (el.width / r.width), (e.clientY - r.top) * (el.height / r.height)]; };
+    el.addEventListener('pointerdown', (e) => { dibujando = true; el.setPointerCapture(e.pointerId); const [x, y] = pos(e); ctx.beginPath(); ctx.moveTo(x, y); });
+    el.addEventListener('pointermove', (e) => { if (!dibujando) return; const [x, y] = pos(e); ctx.lineTo(x, y); ctx.stroke(); if (!this.state.firma) this.set('firma', true); });
+    el.addEventListener('pointerup', () => { dibujando = false; });
+  };
+
+  renderVals() {
+    const s = this.state;
+    const tipo = s.tipo || 'mantenimiento';
+    const defs = this.defs[tipo];
+    const money = (n) => '$' + Number(n || 0).toLocaleString('es-MX');
+
+    let numFotos = 0, totalSlots = 0;
+    const tareas = defs.map((t, ti) => {
+      let hechasF = 0, tot = 0;
+      const groups = t.groups.map((g) => ({
+        label: g.label,
+        slots: Array.from({ length: g.n }, (_, i) => {
+          const key = t.id + ':' + g.k + ':' + i;
+          const st = s.fotos[key];
+          tot++; if (st) hechasF++;
+          return {
+            key, icono: st ? '▦' : '+', pie: st || 'Foto',
+            borde: st ? 'var(--color-accent)' : 'var(--color-divider)',
+            fondo: st ? 'var(--color-accent-100)' : 'transparent',
+            tinta: st ? 'var(--color-accent-800)' : 'var(--color-neutral-600)'
+          };
+        })
+      }));
+      numFotos += hechasF; totalSlots += tot;
+      const ok = !!s.hechas[t.id];
+      return {
+        id: t.id, nombre: t.nombre, groups, num: String(ti + 1).padStart(2, '0'),
+        marca: ok ? '✓' : '–', contador: hechasF + '/' + tot + ' fotos', fotosTexto: hechasF + ' de ' + tot + ' fotos',
+        chkBg: ok ? 'var(--color-accent)' : 'transparent', chkFg: ok ? 'var(--color-bg)' : 'transparent'
+      };
+    });
+    const listas = defs.filter((t) => s.hechas[t.id]).length;
+
+    const materiales = s.mats.map((i, idx) => ({ i: idx, nombre: this.catalogo[i].nombre, precioTexto: money(this.catalogo[i].precio) }));
+    const total = s.mats.reduce((a, i) => a + this.catalogo[i].precio, 0) + Number(s.cierre.mano || 0);
+
+    const titulos = {
+      registro: ['', ''], inicio: ['', ''], cliente: ['Paso 1 / 5', 'Datos del cliente'],
+      tipo: ['Paso 2 / 5', 'Tipo de servicio'], checklist: ['Paso 3 / 5', tipo === 'mantenimiento' ? 'Mantenimiento' : 'Instalación'],
+      extras: ['Paso 4 / 5', 'Cobro y firma'], nota: ['Paso 5 / 5', 'Vista previa'], envio: ['Envío', 'WhatsApp'], perfil: ['Cuenta', 'Mi perfil']
+    };
+    const prog = { cliente: '20%', tipo: '40%', checklist: '60%', extras: '80%', nota: '100%', envio: '100%' }[s.screen] || '0%';
+    const acciones = {
+      registro: 'Crear mi cuenta', cliente: 'Continuar', checklist: 'Continuar al cobro', extras: 'Ver la nota',
+      nota: 'Mandar por WhatsApp', envio: s.enviado ? 'Volver al inicio' : 'Abrir WhatsApp y enviar'
+    };
+    const fecha = (f) => { const p = String(f).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
+    const ini = (n) => (n || 'CL').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+
+    return {
+      tech: s.tech, cliente: s.cliente, cierre: s.cierre, tareas, materiales,
+      esRegistro: s.screen === 'registro', esInicio: s.screen === 'inicio', esCliente: s.screen === 'cliente',
+      esTipo: s.screen === 'tipo', esChecklist: s.screen === 'checklist', esExtras: s.screen === 'extras',
+      esNota: s.screen === 'nota', esEnvio: s.screen === 'envio', esPerfil: s.screen === 'perfil',
+      showHeader: s.screen !== 'registro' && s.screen !== 'inicio',
+      canBack: !['registro', 'inicio'].includes(s.screen),
+      headerKicker: titulos[s.screen][0], headerTitle: titulos[s.screen][1], progreso: prog,
+      hayAccion: !!acciones[s.screen], accionTexto: acciones[s.screen] || '',
+      hayTabs: ['inicio', 'perfil'].includes(s.screen),
+      tabs: [
+        { s: 'inicio', nombre: 'Inicio', fondo: s.screen === 'inicio' ? 'var(--color-accent-100)' : 'transparent', color: s.screen === 'inicio' ? 'var(--color-accent-800)' : 'var(--color-neutral-600)' },
+        { s: 'inicio', nombre: 'Notas', fondo: 'transparent', color: 'var(--color-neutral-600)' },
+        { s: 'perfil', nombre: 'Perfil', fondo: s.screen === 'perfil' ? 'var(--color-accent-100)' : 'transparent', color: s.screen === 'perfil' ? 'var(--color-accent-800)' : 'var(--color-neutral-600)' }
+      ],
+      logoTexto: s.logo ? 'Logo cargado ✓' : 'Sube tu logo',
+      rangos: [{ v: 'mes', etiqueta: 'Mensual' }, { v: 'anio', etiqueta: 'Anual' }].map((r) => ({
+        v: r.v, etiqueta: r.etiqueta,
+        fondo: s.rango === r.v ? 'var(--color-accent)' : 'transparent',
+        color: s.rango === r.v ? 'var(--color-bg)' : 'var(--color-neutral-700)'
+      })),
+      elegirRango: (e) => this.set('rango', e.currentTarget.dataset.v),
+      resumen: (() => {
+        const f = this.finanzas[s.rango];
+        const pct = (n) => Math.round((n / f.ingresos) * 100);
+        return {
+          periodo: f.periodo, ingresos: money(f.ingresos), servicios: String(f.servicios),
+          promedio: money(Math.round(f.ingresos / f.servicios)), material: money(f.material),
+          tipos: [
+            { nombre: 'Mantenimiento', detalle: f.mant.n + ' servicios · ' + money(f.mant.monto), barra: pct(f.mant.monto) + '%' },
+            { nombre: 'Instalación', detalle: f.inst.n + ' servicios · ' + money(f.inst.monto), barra: pct(f.inst.monto) + '%' }
+          ]
+        };
+      })(),
+      historial: [
+        { folio: 'NS-0147', cliente: 'Rosa Elena Garza', detalle: 'Mantenimiento · 26 jul', estado: 'Enviada' },
+        { folio: 'NS-0146', cliente: 'Farmacia San Judas', detalle: 'Instalación 2 equipos · 24 jul', estado: 'Enviada' },
+        { folio: 'NS-0145', cliente: 'Óscar Villarreal', detalle: 'Mantenimiento · 21 jul', estado: 'Enviada' }
+      ],
+      totalMes: 'Jul 2026 · 14',
+      frecuentes: this.clientes.map((c, i) => ({ i, nombre: c.nombre })),
+      catalogo: this.catalogo.map((c, i) => ({ i, nombre: c.nombre })),
+      periodos: ['3 meses', '6 meses', '12 meses'].map((v) => ({
+        v, fondo: s.cierre.periodo === v ? 'var(--color-accent)' : 'transparent',
+        color: s.cierre.periodo === v ? 'var(--color-bg)' : 'var(--color-neutral-700)'
+      })),
+      avanceTexto: listas + '/' + tareas.length + ' tareas · ' + numFotos + '/' + totalSlots + ' fotos',
+      totalTexto: money(total), mostrarCosto: this.props.mostrarCosto !== false,
+      hayMateriales: materiales.length > 0, hayObs: !!s.cierre.obs,
+      folio: 'NS-0148', tipoTexto: tipo === 'mantenimiento' ? 'Mantenimiento preventivo' : 'Instalación de equipo',
+      inicioTexto: fecha(s.cliente.fecha) + ' · ' + s.cliente.hora + ' h',
+      finTexto: s.cierre.horaFin ? fecha(s.cierre.fechaFin) + ' · ' + s.cierre.horaFin + ' h' : 'Pendiente',
+      evidencias: Array.from({ length: numFotos }, (_, i) => i), numFotos,
+      firmaNota: s.firma ? s.cliente.nombre || 'Firmado' : 'Sin firma',
+      firmaTexto: s.firma ? 'Firmado en pantalla ✓' : 'Pida al cliente firmar con el dedo',
+      clienteIni: ini(s.cliente.nombre),
+      mensaje: 'Buen día ' + (s.cliente.nombre.split(' ')[0] || 'cliente') + ', le comparto la nota de servicio de hoy. Cualquier duda quedo al pendiente. — ' + s.tech.empresa,
+      archivo: 'NS-0148-' + (s.cliente.nombre.split(' ')[0] || 'cliente') + '.pdf',
+      pesoArchivo: (0.4 + numFotos * 0.3).toFixed(1) + ' MB · PDF',
+      enviado: s.enviado,
+
+      onTech: this.campo('tech'), onCliente: this.campo('cliente'), onCierre: this.campo('cierre'),
+      subirLogo: () => this.set('logo', !s.logo),
+      nuevaNota: () => this.setState({ screen: 'cliente', cliente: { nombre: '', tel: '', correo: '', dir: '', fecha: '2026-07-28', hora: this.ahora() }, tipo: null, fotos: {}, hechas: {}, firma: false, enviado: false, cierre: { ...s.cierre, horaFin: '', obs: '' } }),
+      usarCliente: (e) => this.setState({ screen: 'cliente', cliente: { ...this.clientes[+e.currentTarget.dataset.i], fecha: s.cliente.fecha, hora: s.cliente.hora || this.ahora() } }),
+      elegirTipo: (e) => this.setState({ tipo: e.currentTarget.dataset.t, screen: 'checklist', fotos: {}, hechas: {} }),
+      toggleTarea: (e) => { const id = e.currentTarget.dataset.id; this.setState({ hechas: { ...s.hechas, [id]: !s.hechas[id] } }); },
+      tomarFoto: (e) => { const k = e.currentTarget.dataset.key; const f = { ...s.fotos }; if (f[k]) delete f[k]; else f[k] = this.ahora(); this.setState({ fotos: f }); },
+      palomearTodo: () => { const h = {}; defs.forEach((t) => { h[t.id] = true; }); this.setState({ hechas: h, cierre: { ...s.cierre, horaFin: s.cierre.horaFin || this.ahora() } }); },
+      agregarMaterial: (e) => this.setState({ mats: [...s.mats, +e.currentTarget.dataset.i] }),
+      quitarMaterial: (e) => { const i = +e.currentTarget.dataset.i; this.setState({ mats: s.mats.filter((_, k) => k !== i) }); },
+      elegirPeriodo: (e) => this.setState({ cierre: { ...s.cierre, periodo: e.currentTarget.dataset.v } }),
+      limpiarFirma: () => { if (this.canvas) this.canvas.getContext('2d').clearRect(0, 0, this.canvas.width, this.canvas.height); this.set('firma', false); },
+      firmaRef: this.firmaRef,
+      irTab: (e) => this.set('screen', e.currentTarget.dataset.s),
+      back: () => {
+        const i = this.flujo.indexOf(s.screen);
+        this.set('screen', s.screen === 'perfil' ? 'inicio' : i <= 0 ? 'inicio' : this.flujo[i - 1]);
+      },
+      avanzar: () => {
+        if (s.screen === 'registro') return this.set('screen', 'inicio');
+        if (s.screen === 'envio') return s.enviado ? this.set('screen', 'inicio') : this.set('enviado', true);
+        if (s.screen === 'checklist' && !s.cierre.horaFin) this.setState({ cierre: { ...s.cierre, horaFin: this.ahora() } });
+        const i = this.flujo.indexOf(s.screen);
+        this.set('screen', this.flujo[i + 1]);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

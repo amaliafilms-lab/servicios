@@ -1,0 +1,30 @@
+NOTAS DE SERVICIO — Multiservicios del Norte
+================================================
+
+CÓMO ABRIRLA
+1. Descomprime toda la carpeta (respetando las subcarpetas).
+2. Abre "App Notas de Servicio.dc.html" con Chrome, Edge o Safari.
+   En el celular: guarda la carpeta y ábrela desde el navegador,
+   o súbela a cualquier hosting estático y agrégala a la pantalla de inicio.
+
+QUÉ CONTIENE
+  App Notas de Servicio.dc.html   La app completa (pantallas + lógica)
+  support.js                      Runtime necesario para que la app cargue
+  _ds/modernist-.../              Estilos y tokens del sistema visual
+  App Notas de Servicio (Industry).dc.html   Versión anterior, estilo industrial
+  App Notas de Servicio (Organic).dc.html    Primera versión, estilo cálido
+
+QUÉ SE GUARDA EN EL DISPOSITIVO
+  - Perfil del técnico y huella cifrada del PIN
+  - Archivo de notas (folio, cliente, tipo, monto, versión)
+  - NO se guardan fotos ni firmas: viven solo en memoria y se
+    liberan al cerrar la nota.
+  Todo esto se borra con "Borrar todos los datos de este equipo" (Perfil).
+
+LÍMITES DE ESTA VERSIÓN
+  - No hay servidor: el archivo de notas vive solo en ese navegador.
+    Si se borran los datos del navegador, se pierden las notas.
+  - El código de verificación se muestra en pantalla (no hay SMS conectado).
+  - El PDF se genera en el teléfono y se adjunta a mano en WhatsApp.
+  - Para respaldo en la nube, envío automático del PDF y separación de
+    cuentas entre técnicos hace falta desarrollo de servidor.
